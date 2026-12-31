@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Rubik Hướng Dẫn</title>
+  <meta name="theme-color" content="#14161c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Rubik">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ HOME ============ -->
+<section id="home" class="screen active">
+  <div class="home-wrap">
+    <div class="logo" aria-hidden="true">
+      <span style="background:#c41e3a"></span><span style="background:#f5f5f5"></span><span style="background:#009e60"></span>
+      <span style="background:#ffd500"></span><span style="background:#ff5800"></span><span style="background:#0051ba"></span>
+      <span style="background:#009e60"></span><span style="background:#c41e3a"></span><span style="background:#f5f5f5"></span>
+    </div>
+    <h1>Rubik Hướng Dẫn</h1>
+    <p class="sub">Quét khối Rubik 3×3 bằng camera, rồi xoay theo hướng dẫn 3D từng bước.</p>
+    <button class="btn primary big" id="btnScan">📷 Quét khối Rubik</button>
+    <button class="btn" id="btnManual">✏️ Tô màu thủ công</button>
+    <button class="btn ghost" id="btnDemo">🎲 Thử với khối xáo trộn ngẫu nhiên</button>
+    <div id="installHint" class="hint hidden">
+      <b>Cài lên iPhone:</b> trong Safari bấm nút <b>Chia sẻ</b> <span class="ios-share">⎋</span> → <b>Thêm vào MH chính</b>.
+      App sẽ tự cập nhật mỗi lần mở khi có mạng.
+    </div>
+    <div class="ver" id="ver"></div>
+  </div>
+</section>
+
+<!-- ============ SCAN ============ -->
+<section id="scan" class="screen">
+  <header class="bar">
+    <button class="icon" data-back="home" aria-label="Quay lại">‹</button>
+    <div class="title" id="scanTitle">Quét mặt 1/6</div>
+    <button class="icon small" id="btnScanManual">Tô tay</button>
+  </header>
+  <div class="scan-body">
+    <div class="instr" id="scanInstr"></div>
+    <div class="cam" id="cam">
+      <video id="video" playsinline muted autoplay></video>
+      <div class="grid" id="grid"></div>
+      <div class="edge top" id="edgeTop"></div>
+      <div class="edge bottom" id="edgeBottom"></div>
+      <div class="cam-msg hidden" id="camMsg"></div>
+      <div class="flash" id="flash"></div>
+    </div>
+    <div class="thumbs" id="thumbs"></div>
+    <div class="scan-actions">
+      <button class="btn primary big" id="btnCapture">📸 Chụp mặt này</button>
+    </div>
+    <p class="tip">Mẹo: đứng chỗ đủ sáng, tránh bóng loá; khớp 9 ô của mặt Rubik vào lưới. Chạm vào ô nhỏ bên trên để chụp lại một mặt.</p>
+  </div>
+</section>
+
+<!-- ============ REVIEW ============ -->
+<section id="review" class="screen">
+  <header class="bar">
+    <button class="icon" data-back="home" aria-label="Quay lại">‹</button>
+    <div class="title">Kiểm tra màu</div>
+    <button class="icon small" id="btnRescan">Quét lại</button>
+  </header>
+  <div class="review-body">
+    <p class="instr" id="reviewInstr">So sánh với khối thật. Nếu ô nào sai, chọn màu đúng ở bảng dưới rồi chạm vào ô đó.</p>
+    <div class="net" id="net"></div>
+    <div class="palette" id="palette"></div>
+    <div class="error hidden" id="reviewError"></div>
+    <button class="btn primary big" id="btnSolve">🧩 Tìm cách giải</button>
+  </div>
+</section>
+
+<!-- ============ SOLVE ============ -->
+<section id="solve" class="screen">
+  <header class="bar">
+    <button class="icon" data-back="review" aria-label="Quay lại">‹</button>
+    <div class="title" id="solveTitle">Hướng dẫn giải</div>
+    <button class="icon small" id="btnViewReset" title="Góc nhìn mặc định">↺ Góc nhìn</button>
+  </header>
+  <div class="solve-body">
+    <div class="hold" id="holdHint"></div>
+    <div class="scene" id="scene"><div class="cube3d" id="cube3d"></div></div>
+    <div class="move-card">
+      <div class="move-row">
+        <div class="move-big" id="moveBig">–</div>
+        <div class="move-text">
+          <div class="move-desc" id="moveDesc"></div>
+          <div class="move-tip" id="moveTip"></div>
+        </div>
+      </div>
+      <div class="progress"><div id="progressBar"></div></div>
+      <div class="step-count" id="stepCount"></div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="controls">
+      <button class="ctl" id="btnFirst" aria-label="Về đầu">⏮</button>
+      <button class="ctl" id="btnPrev" aria-label="Lùi 1 bước">◀︎</button>
+      <button class="ctl play" id="btnPlay" aria-label="Chạy">▶︎</button>
+      <button class="ctl" id="btnNext" aria-label="Tiến 1 bước">▶︎▏</button>
+    </div>
+    <div class="speed">
+      <label for="speed">🐢</label>
+      <input type="range" id="speed" min="0" max="100" step="1" value="45">
+      <label for="speed">🐇</label>
+      <span class="speed-val" id="speedVal"></span>
+    </div>
+    <label class="opt"><input type="checkbox" id="optAuto" checked> Tự chạy liên tục (bỏ chọn để chạy từng bước)</label>
+  </div>
+</section>
+
+<div class="overlay hidden" id="busy"><div class="spinner"></div><div id="busyText">Đang tính lời giải…</div></div>
+<div class="toast hidden" id="toast"></div>
+
+<script src="solver.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

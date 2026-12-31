@@ -1,0 +1,16 @@
+{
+  "name": "Rubik Hướng Dẫn",
+  "short_name": "Rubik",
+  "description": "Quét khối Rubik 3x3 bằng camera và xem hướng dẫn xoay 3D từng bước.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#14161c",
+  "theme_color": "#14161c",
+  "lang": "vi",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
